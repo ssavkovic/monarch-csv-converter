@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-top: 0;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="file"] {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button {
+            background-color: #307733;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #215523;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 100px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .info {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .download-btn {
+            background-color: #008CBA;
+        }
+        .download-btn:hover {
+            background-color: #007399;
+        }
+        .scotia-btn {
+            background-color: #c22121;
+            color: white;
+        }
+        .scotia-btn:hover {
+            background-color: #a71c1c;
+        }
+        .cibc-btn {
+            background-color: #8b1528;
+            color: white;
+        }
+        .cibc-btn:hover {
+            background-color: #630c1a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Monarch CSV Converter</h1>
+        <h3>Convert the Canadian bank transactions CSV file to the Monarch transactions CSV file format.</h3>
+        <br/>
+        
+        <div class="section">
+            <label for="csvFile">Select CSV File:</label>
+            <input type="file" id="csvFile" accept=".csv" />
+            <p class="info" id="formatInfo">Expected columns: Date, Merchant, Debit, Credit, Total (no header in source file)</p>
+        </div>
+
+        <button id="convertTdBtn" onclick="convertTDCheckingCSV()" disabled>Convert TD Checking</button>
+        <button id="convertScotiaBtn" class="scotia-btn" onclick="convertScotiaVisaCSV()" disabled>Convert Scotia VISA</button>
+        <button id="convertCibcBtn" class="cibc-btn" onclick="convertCIBCMastercardCSV()" disabled>Convert CIBC Mastercard</button>
+
+        <div id="output"></div>
+
+        <button id="downloadBtn" class="download-btn" onclick="downloadCSV()" disabled>Download Converted CSV</button>
+    </div>
+
+    <script src="converter.js"></script>
+</body>
+</html>
